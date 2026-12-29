@@ -1,0 +1,51 @@
+restaurant_id,restaurant_name,city,cuisine_type,average_rating,price_range
+R001,Spice Route - Kochi,Kochi,Chinese,4.8,Mid-range
+R002,Dosa District - Jaipur,Jaipur,Biryani,3.9,Mid-range
+R003,Curry Leaf Kitchen - Kochi,Kochi,North Indian,4.3,Budget
+R004,The Biryani House - Mumbai,Mumbai,Chinese,3.3,Mid-range
+R005,Tandoori Tales - Mumbai,Mumbai,South Indian,3.7,Mid-range
+R006,Wok & Roll - Mumbai,Mumbai,Chinese,4.8,Budget
+R007,Chaat Junction - Delhi,Delhi,Chinese,4.8,Budget
+R008,Saffron Table - Bengaluru,Bengaluru,Street Food,4.8,Mid-range
+R009,Masala Mill - Kochi,Kochi,Fast Food,4.7,Budget
+R010,Coastal Curry Co. - Chennai,Chennai,Healthy,4.1,Mid-range
+R011,Green Bowl - Mumbai,Mumbai,Healthy,3.5,Premium
+R012,Sweet Truth - Ahmedabad,Ahmedabad,Street Food,4.8,Mid-range
+R013,Punjab Grill House - Jaipur,Jaipur,Desserts,4.3,Premium
+R014,Idli Express - Pune,Pune,Street Food,4.4,Premium
+R015,Urban Tadka - Bengaluru,Bengaluru,Biryani,4.9,Mid-range
+R016,Namma Oota - Chennai,Chennai,Fast Food,4.6,Budget
+R017,The Kebab Studio - Mumbai,Mumbai,Biryani,4.4,Budget
+R018,Bombay Frankie Co. - Hyderabad,Hyderabad,Desserts,4.7,Budget
+R019,Chennai Meals - Ahmedabad,Ahmedabad,Desserts,3.8,Budget
+R020,Royal Rasoi - Delhi,Delhi,Street Food,3.5,Premium
+R021,Hakka Nation - Kolkata,Kolkata,Fast Food,4.8,Budget
+R022,Bengal Bites - Mumbai,Mumbai,North Indian,3.6,Mid-range
+R023,Jaipur Thali Co. - Hyderabad,Hyderabad,Desserts,4.9,Mid-range
+R024,Malabar Spice - Bengaluru,Bengaluru,Biryani,3.4,Mid-range
+R025,The Healthy Plate - Bengaluru,Bengaluru,North Indian,3.9,Budget
+R026,Spice Route - Delhi,Delhi,North Indian,3.7,Budget
+R027,Dosa District - Chennai,Chennai,Fast Food,4.4,Mid-range
+R028,Curry Leaf Kitchen - Bengaluru,Bengaluru,Desserts,4.1,Budget
+R029,The Biryani House - Hyderabad,Hyderabad,Chinese,4.8,Premium
+R030,Tandoori Tales - Kolkata,Kolkata,South Indian,4.4,Mid-range
+R031,Wok & Roll - Bengaluru,Bengaluru,Street Food,4.1,Budget
+R032,Chaat Junction - Delhi,Delhi,Fast Food,3.6,Budget
+R033,Saffron Table - Pune,Pune,Street Food,3.5,Mid-range
+R034,Masala Mill - Hyderabad,Hyderabad,Fast Food,4.8,Mid-range
+R035,Coastal Curry Co. - Chennai,Chennai,Biryani,4.6,Mid-range
+R036,Green Bowl - Chennai,Chennai,Biryani,3.8,Mid-range
+R037,Sweet Truth - Mumbai,Mumbai,Desserts,4.7,Premium
+R038,Punjab Grill House - Bengaluru,Bengaluru,Street Food,3.6,Premium
+R039,Idli Express - Kochi,Kochi,Biryani,4.1,Mid-range
+R040,Urban Tadka - Mumbai,Mumbai,North Indian,4.2,Mid-range
+R041,Namma Oota - Ahmedabad,Ahmedabad,North Indian,4.7,Premium
+R042,The Kebab Studio - Chennai,Chennai,Fast Food,4.6,Premium
+R043,Bombay Frankie Co. - Bengaluru,Bengaluru,Chinese,3.2,Mid-range
+R044,Chennai Meals - Mumbai,Mumbai,North Indian,3.7,Mid-range
+R045,Royal Rasoi - Delhi,Delhi,South Indian,3.7,Budget
+R046,Hakka Nation - Kochi,Kochi,Desserts,3.9,Budget
+R047,Bengal Bites - Delhi,Delhi,North Indian,3.9,Mid-range
+R048,Jaipur Thali Co. - Jaipur,Jaipur,South Indian,4.4,Mid-range
+R049,Malabar Spice - Hyderabad,Hyderabad,Biryani,3.4,Premium
+R050,The Healthy Plate - Kolkata,Kolkata,Fast Food,4.0,Mid-range

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive food delivery analytics dashboard using clearly labeled synthetic sample data.">
+  <title>MealDash | Food Delivery Analytics</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("mealdash-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The dashboard remains usable when browser storage is unavailable.
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="brand" href="#" aria-label="MealDash home">
+            <span class="brand-mark">M</span><span>mealdash<span class="brand-dot">.</span></span>
+          </a>
+          <div class="breadcrumb">Analytics <span>/</span> <strong>Food delivery</strong></div>
+        </div>
+        <div class="topbar-right"><span class="sample-pill"><i></i> Synthetic data</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button><span class="avatar small">DA</span></div>
+      </header>
+
+      <section class="page-heading">
+        <div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h1>Food delivery overview</h1><p class="subheading">A clear view of orders, revenue, and delivery performance.</p></div>
+        <div class="date-badge"><span>◷</span> Jan 1 – Dec 31, 2025</div>
+      </section>
+
+      <section class="filters" aria-label="Dashboard filters">
+        <label>Date range <span class="date-filter"><input id="date-from" type="date" value="2025-01-01" aria-label="Start date"><span>–</span><input id="date-to" type="date" value="2025-12-31" aria-label="End date"></span></label>
+        <label>City <select id="city-filter"><option value="">All cities</option></select></label>
+        <label>Restaurant <select id="restaurant-filter"><option value="">All restaurants</option></select></label>
+        <label>Food category <select id="category-filter"><option value="">All categories</option></select></label>
+        <label>Order status <select id="status-filter"><option value="">All statuses</option></select></label>
+        <button id="reset-filters" class="reset-button" type="button">Reset</button>
+      </section>
+
+      <div id="load-message" class="load-message" role="status" hidden></div>
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card"><div class="kpi-top"><span>Total orders</span><span class="kpi-icon orange">▤</span></div><strong id="kpi-orders">—</strong><small>Orders placed</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Total revenue</span><span class="kpi-icon green">₹</span></div><strong id="kpi-revenue">—</strong><small>Completed orders · INR</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Average order value</span><span class="kpi-icon purple">◈</span></div><strong id="kpi-aov">—</strong><small>Per completed order</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Avg. delivery time</span><span class="kpi-icon blue">◷</span></div><strong id="kpi-delivery">—</strong><small>Minutes · completed deliveries</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Cancellation rate</span><span class="kpi-icon red">⊘</span></div><strong id="kpi-cancel">—</strong><small>Share of placed orders</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Customer rating</span><span class="kpi-icon yellow">★</span></div><strong id="kpi-rating">—</strong><small>Average review · out of 5</small></article>
+      </section>
+
+      <section class="chart-grid" id="performance">
+        <article class="panel wide"><div class="panel-heading"><div><h2>Revenue over time</h2><p>Monthly completed-order revenue</p></div><span class="chart-tag">2025</span></div><div class="chart-wrap"><canvas id="monthly-chart" aria-label="Monthly revenue line chart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Orders by category</h2><p>Popular food choices</p></div><span class="panel-menu">···</span></div><div class="chart-wrap"><canvas id="category-chart" aria-label="Orders by food category"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Payment methods</h2><p>Order share by payment type</p></div><span class="panel-menu">···</span></div><div class="chart-wrap"><canvas id="payment-chart" aria-label="Payment method doughnut chart"></canvas></div></article>
+        <article class="panel wide"><div class="panel-heading"><div><h2>Top restaurants</h2><p>Ranked by completed-order revenue</p></div><span class="chart-tag">TOP 10</span></div><div class="chart-wrap tall"><canvas id="restaurant-chart" aria-label="Top restaurants by revenue"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>City sales</h2><p>Completed revenue by city</p></div><span class="panel-menu">···</span></div><div class="chart-wrap tall"><canvas id="city-chart" aria-label="Revenue by city"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Delivery time</h2><p>Completed deliveries by duration</p></div><span class="panel-menu">···</span></div><div class="chart-wrap"><canvas id="delivery-chart" aria-label="Delivery time distribution"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Customer ratings</h2><p>Number of submitted reviews</p></div><span class="panel-menu">···</span></div><div class="chart-wrap"><canvas id="rating-chart" aria-label="Customer rating distribution"></canvas></div></article>
+      </section>
+      <footer class="footer" id="customers"><span>MealDash Analytics</span><span>All displayed records are synthetic sample data · Built for learning and demonstration</span></footer>
+    </main>
+  </div>
+</body>
+</html>
